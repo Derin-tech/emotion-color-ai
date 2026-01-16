@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+/* 🔴 REQUIRED: root sizing for proper centering */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------
+   Design tokens
+-------------------------------- */
+@layer base {
+  :root {
+    --background: 240 15% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 12% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --border: 240 10% 20%;
+
+    --primary: 280 70% 65%;
+    --muted-foreground: 240 5% 60%;
+
+    /* Emotion colors */
+    --emotion-love: 340 82% 62%;
+    --emotion-calm: 190 70% 55%;
+    --emotion-happy: 42 95% 60%;
+    --emotion-angry: 10 85% 55%;
+    --emotion-sad: 250 60% 60%;
+    --emotion-fear: 280 45% 50%;
+    --emotion-neutral: 240 5% 50%;
+
+    /* Background gradient */
+    --gradient-bg:
+      radial-gradient(ellipse at 20% 30%, hsl(280 50% 15% / 0.4), transparent 50%),
+      radial-gradient(ellipse at 80% 70%, hsl(200 50% 15% / 0.3), transparent 50%),
+      hsl(240 15% 6%);
+
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    margin: 0;
+    color: hsl(var(--foreground));
+    background: var(--gradient-bg);
+    font-family: var(--font-body);
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* -------------------------------
+   Utilities
+-------------------------------- */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(280 70% 65%), hsl(200 70% 65%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
